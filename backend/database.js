@@ -4,7 +4,7 @@ const db = new sqlite3.Database("./users.db", (err) => {
   if (err) {
     console.error("Database connection error:", err.message);
   } else {
-    console.log("✅ Connected to SQLite database.");
+    console.log("Connected to SQLite database.");
   }
 });
 

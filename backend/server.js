@@ -1,4 +1,3 @@
-// backend/server.js
 const express = require("express");
 const bodyParser = require("body-parser");
 const cors = require("cors");
@@ -9,8 +8,8 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-// Routes
+
 app.post("/signup", signupController.signupUser);
 app.post("/login", loginController.loginUser);
 
-app.listen(5000, () => console.log("🚀 Server running on port 5000"));
+app.listen(5000, () => console.log("Server running on port 5000"));

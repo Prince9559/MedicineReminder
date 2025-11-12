@@ -18,7 +18,7 @@ export default function Login() {
 
   const handleLogin = () => {
     if (email && password) {
-      router.replace("/(tabs)"); // Home/Profile ke tab par le jayega
+      router.replace("/tabs"); 
     } else {
       alert("Please enter all fields!");
     }
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#007AFF", // Dark blue background
+    backgroundColor: "#007AFF",
     padding: 25,
   },
   title: {

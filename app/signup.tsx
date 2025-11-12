@@ -10,12 +10,14 @@ import {
   ScrollView,
 } from "react-native";
 import { useRouter } from "expo-router";
+import Icon from "react-native-vector-icons/FontAwesome"; 
 
 export default function Signup() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
 
   const handleSignup = () => {
@@ -34,7 +36,9 @@ export default function Signup() {
     >
       <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.title}>📝 Create Account</Text>
-        <Text style={styles.subtitle}>Join us to manage your medicine reminders</Text>
+        <Text style={styles.subtitle}>
+          Join us to manage your medicine reminders
+        </Text>
 
         <TextInput
           style={styles.input}
@@ -62,14 +66,26 @@ export default function Signup() {
           onChangeText={setPhone}
         />
 
-        <TextInput
-          style={styles.input}
-          placeholder="Enter Password"
-          placeholderTextColor="#fff"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
+        <View style={styles.inputWrapper}>
+          <TextInput
+            style={styles.inputWithIcon}
+            placeholder="Enter Password"
+            placeholderTextColor="#fff"
+            secureTextEntry={!showPassword}
+            value={password}
+            onChangeText={setPassword}
+          />
+          <TouchableOpacity
+            style={styles.iconContainer}
+            onPress={() => setShowPassword(!showPassword)}
+          >
+            <Icon
+              name={showPassword ? "eye" : "eye-slash"}
+              size={20}
+              color="#fff"
+            />
+          </TouchableOpacity>
+        </View>
 
         <TouchableOpacity style={styles.button} onPress={handleSignup}>
           <Text style={styles.btnText}>Sign Up</Text>
@@ -91,7 +107,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#007AFF", // same theme as login
+    backgroundColor: "#007AFF",
     padding: 25,
   },
   title: {
@@ -116,6 +132,27 @@ const styles = StyleSheet.create({
     color: "#fff",
     marginBottom: 18,
     fontSize: 16,
+  },
+  inputWrapper: {
+    width: "100%",
+    position: "relative",
+    marginBottom: 18,
+  },
+  inputWithIcon: {
+    width: "100%",
+    borderWidth: 1,
+    borderColor: "#ffffff50",
+    borderRadius: 12,
+    padding: 12,
+    paddingRight: 40, 
+    backgroundColor: "rgba(255,255,255,0.2)",
+    color: "#fff",
+    fontSize: 16,
+  },
+  iconContainer: {
+    position: "absolute",
+    right: 12,
+    top: "30%",
   },
   button: {
     width: "100%",
